@@ -8,7 +8,10 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "club.casa.app"
+      "bundleIdentifier": "club.casa.app",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -27,12 +30,11 @@
       "expo-router",
       "expo-status-bar",
       "expo-font",
-      "expo-image"
+      "expo-image",
+      "expo-splash-screen",
+      "expo-sqlite"
     ],
     "scheme": "casaclub",
-    "experiments": {
-      "typedRoutes": true
-    },
     "splash": {
       "backgroundColor": "#16201B",
       "resizeMode": "contain"

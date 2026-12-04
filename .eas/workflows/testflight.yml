@@ -1,0 +1,23 @@
+# Every push to main builds the iPhone app in the cloud and sends it to TestFlight.
+# Needs the one-time setup in README ("TestFlight") before it can run.
+name: iPhone build to TestFlight
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  build_ios:
+    name: Build iOS
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  submit_ios:
+    name: Submit to TestFlight
+    type: submit
+    needs: [build_ios]
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      profile: production

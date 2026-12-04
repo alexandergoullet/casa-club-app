@@ -52,6 +52,21 @@ npm run typecheck
 npx expo lint
 ```
 
+## TestFlight (install on iPhone like a normal app)
+
+One-time setup, about 15 minutes on any Mac or Windows computer:
+
+1. Join the Apple Developer Program (developer.apple.com/programs, $99/year). Approval can take a day or two, longer for a company.
+2. Make a free Expo account at expo.dev.
+3. In a terminal, inside this folder (after `npm install`):
+   ```bash
+   npx testflight
+   ```
+   It asks you to log in to Expo and to your Apple account, creates the signing certificates, builds the app in the cloud and sends it to TestFlight.
+4. In App Store Connect > Casa Club > TestFlight, add yourself under Internal Testing, then install the TestFlight app on your iPhone and accept the invite.
+
+After that, connect this GitHub repository to the project on expo.dev (Project settings > GitHub). Every push to `main` then builds and uploads a new version automatically (`.eas/workflows/testflight.yml`). No computer needed.
+
 ## Releasing
 
 Builds and App Store / Play Store submission go through EAS (`npx eas-cli@latest build`). That needs an Apple Developer account and a Google Play developer account, ideally in the company's name.
